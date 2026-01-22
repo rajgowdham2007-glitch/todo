@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoList</title>
+    <style>
+        body {
+            background-color: darkmagenta;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 30px;
+
+        }
+
+        h1 {
+            word-spacing: 10px;
+        }
+
+        .addbtn {
+            padding: 20px 50px;
+            border-radius: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            background-color: orangered;
+        }
+
+        input {
+            padding: 15px;
+            width: 30vw;
+            margin: 20px 0px;
+            vertical-align: top;
+        }
+
+        .input {
+            padding: 17px;
+            width: 40vw;
+            margin-right: -5px;
+        }
+
+        input::placeholder {
+            font-weight: bold;
+        }
+
+        input:focus {
+            outline: none;
+        }
+
+        .delete {
+            padding: 10px 20px;
+            vertical-align: top;
+            border-radius: 20px;
+            background-color: red;
+            border: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        table {
+            color: rgb(0, 0, 0);
+            font-size: larger;
+            font-weight: bold;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 80vw;
+            table-layout: fixed;
+            background-color: aqua;
+            border-color: black;
+            text-align: center;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 20px;
+            font-size: large;
+            word-break: break-all;
+        }
+
+        th {
+            border: 2px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <center>
+        <h1><span style="color:black;background-color: white;">&nbsp;To </span><span
+                style="color:rgb(255, 255, 255);background-color: rgb(0, 0, 0);">&nbsp;Do&nbsp;</span></h1>
+        <input class="input" placeholder="Type"><input type="date" class="date">
+        <br></add><button class="addbtn" onclick="addbtn()">Add</button>
+        <br>
+        <hr>
+        <br>
+        <table border='2px'>
+            <tr>
+                <th>Task</th>
+                <th>Due Date</th>
+                <th>Action</th>
+            </tr>
+        </table>
+    </center>
+    <script>
+        let todoList = JSON.parse(localStorage.getItem('task')) || [];
+        changeList();
+        function addbtn() {
+
+            let name = document.querySelector('.input');
+            let date = document.querySelector('.date');
+
+            if (!name.value && !date.value) {
+                alert('Please enter a task !')
+            }
+            else {
+                todoList.push({
+                    name: name.value,
+                    date: date.value
+                });
+                console.log(todoList);
+                name.value = '';
+                date.value = '';
+                localStorage.setItem('task', JSON.stringify(todoList));
+                changeList();
+            }
+        }
+
+        function changeList() {
+            let printable = '';
+
+            for (let i = 0; i < todoList.length; i++) {
+                let temp;
+                tempObject = todoList[i];
+                let { name, date } = tempObject;
+                printable += `<tr>
+                    <td>${name}</td>
+                    <td> ${date}  </td>
+                    <td><button class='delete' onclick='deleted(${i})'>delete</button></td>
+                </tr>`;
+            }
+            console.log(printable);
+            document.querySelector('table').innerHTML = todoList.length > 0 ? printable : '<p>No Tasks Yet!</p>'
+
+        }
+
+        function deleted(i) {
+            todoList.splice(i, 1);
+            localStorage.setItem('task', JSON.stringify(todoList));
+            changeList()
+        }
+    </script>
+    console.log()
+</body>
+
+</html>
